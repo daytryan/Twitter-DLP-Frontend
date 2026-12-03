@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "X video, GIF & image downloader",
+  "version": "1.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArIa9fbVqfXovd+/XBkumIn1cvQENwk+LUEz2IKKrBBRHAi1n4/n8dQJlKEWgJbJRS+vudxmMVxjXwtlYXDT2rtWHNSATIKTrXgPnd+5phVBtv67AorjiW8x6TZpqQkqTj/rMc6Kjm8k18uGUyhXy4ZfjsamsVSVApfBraYjq7S47aTcPX6bOn070Tco04xAphFnZQ2OZxA76pHId/8BYSgrqhX16AUtxj81lr+eyLCVb7GKMmg/DiT4+4sc1+WCHRwYfcULAqPaK2A8zi7QGmHdn3MJ1BJdMkze8UIfv45ANippFaezOEktY9Gp4zH4jOANKOdxIEagO8Sg0GqHq9QIDAQAB",
+  "description": "Download videos, GIFs and images from X (Twitter) into any folder you choose.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "nativeMessaging",
+    "cookies"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://x.com/*",
+        "*://*.x.com/*",
+        "*://twitter.com/*",
+        "*://*.twitter.com/*"
+      ],
+      "js": [
+        "util.js",
+        "panel.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "host_permissions": [
+    "*://*.x.com/*",
+    "*://x.com/*",
+    "*://*.twitter.com/*",
+    "*://twitter.com/*"
+  ]
+}
